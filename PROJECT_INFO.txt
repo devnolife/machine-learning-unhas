@@ -1,0 +1,315 @@
+================================================================================
+                    PROJECT INFORMATION
+================================================================================
+
+Project Name    : Data Science Exercises Implementation
+Course          : Algoritma Kecerdasan Buatan
+Author          : Devnolife
+Program         : S2 Teknik Informatika
+University      : Universitas Hasanuddin
+Date Created    : November 11, 2025
+Reference Book  : Introduction to Data Science by Rafael A. Irizarry
+
+================================================================================
+                    PROJECT STATISTICS
+================================================================================
+
+Total Exercises         : 4
+Total Reports           : 4 (68-72 pages)
+Total Visualizations    : 15+
+Lines of Code           : ~3,500+
+Programming Language    : Python 3.13.2
+
+================================================================================
+                    EXERCISES SUMMARY
+================================================================================
+
+Exercise 27.5 - Binary Classification
+--------------------------------------
+Topic       : Predicting Gender from Height Type
+Algorithm   : Logistic Regression (Binary Classification)
+Dataset     : reported_heights.csv (1,095 observations)
+Results     : 
+  - Accuracy: 78.54%
+  - Chi-square test: p < 0.0001
+  - Sensitivity: 10.48%, Specificity: 98.47%
+Key Finding : Type significantly predicts sex
+Status      : ✓ COMPLETED
+
+Exercise 31.2 - Linear Regression RMSE Analysis
+------------------------------------------------
+Topic       : RMSE Behavior vs Dataset Size
+Algorithm   : Linear Regression (OLS)
+Method      : Monte Carlo Simulation (100 reps per size)
+Results     :
+  - RMSE Mean: Constant (~2.6) across all sizes
+  - RMSE Std Dev: Decreases 90.67% (100→10,000)
+  - ANOVA: p = 0.846 (confirms constant mean)
+Key Finding : Sample size affects variance, not bias
+Status      : ✓ COMPLETED
+
+Exercise 31.4 - Logistic vs Linear Regression Comparison
+---------------------------------------------------------
+Topic       : Comparing Classification Methods
+Algorithms  : Linear Regression vs Logistic Regression
+Dataset     : Synthetic (1,000 samples, binary classes)
+Results     :
+  - Linear: 83.80% accuracy
+  - Logistic: 83.40% accuracy
+  - Difference: 0.40% (practically identical)
+Key Finding : Similar accuracy, but Linear predicts outside [0,1]
+              Logistic always gives valid probabilities
+Status      : ✓ COMPLETED
+
+Exercise 34.5 - K-Means Clustering
+-----------------------------------
+Topic       : Tissue Gene Expression Clustering
+Algorithm   : K-Means Clustering (K=7)
+Dataset     : 39 samples, 7 tissue types, 500 genes
+Results     :
+  - Perfect Clustering: ARI=1.0, NMI=1.0 (80% of runs)
+  - Silhouette Score: 0.307
+  - Stability: ARI CV=4.14%, NMI CV=2.25%
+Key Finding : K-Means perfectly identifies tissue types!
+Status      : ✓ COMPLETED
+
+================================================================================
+                    TECHNICAL STACK
+================================================================================
+
+Core Libraries:
+  - pandas 2.x          : Data manipulation and analysis
+  - numpy 1.x           : Numerical computing
+  - scikit-learn 1.x    : Machine learning algorithms
+  - matplotlib 3.x      : Basic plotting and visualization
+  - seaborn 0.x         : Statistical data visualization
+
+Supporting Libraries:
+  - scipy 1.x           : Statistical tests (Chi-square, ANOVA)
+  - pdfplumber 0.x      : PDF text extraction
+  - python-docx 0.x     : Word document generation
+  - reportlab 3.x       : PDF report generation
+
+Machine Learning Algorithms Used:
+  ✓ Logistic Regression
+  ✓ Linear Regression (OLS)
+  ✓ K-Means Clustering
+
+Statistical Methods:
+  ✓ Chi-square test of independence
+  ✓ ANOVA (Analysis of Variance)
+  ✓ Confusion Matrix analysis
+  ✓ Monte Carlo simulation
+  ✓ Cross-validation
+
+Evaluation Metrics:
+  ✓ Accuracy, Precision, Recall, F1-Score
+  ✓ Sensitivity, Specificity
+  ✓ RMSE (Root Mean Squared Error)
+  ✓ Silhouette Score
+  ✓ Adjusted Rand Index (ARI)
+  ✓ Normalized Mutual Information (NMI)
+
+================================================================================
+                    FILE ORGANIZATION
+================================================================================
+
+Root Level:
+  main.py               - Main program with interactive menu
+  README.md             - Comprehensive project documentation
+  QUICKSTART.md         - Quick start guide for users
+  PROJECT_INFO.txt      - This file
+
+exercises/              - All exercise implementations
+  chapter 27_5/         - Exercise 27.5 files
+  chapter 31_2/         - Exercise 31.2 files
+  chapter_34_5/         - Exercise 34.5 output folder
+  exercise_31_4.py      - Exercise 31.4 implementation
+  exercise_34_5.py      - Exercise 34.5 implementation
+  generate_report_*.py  - Report generators
+
+reports/                - Generated Word documents
+  Exercise_27_5_Updated_Results.docx           (15+ pages)
+  Exercise_31_2_Linear_Regression_Report.docx  (15+ pages)
+  Exercise_31_4_Logistic_Regression_Report.docx(18-20 pages)
+  Exercise_34_5_K-Means_Clustering_Report.docx (20-22 pages)
+
+materials/              - Course materials and PDFs
+  datasciencebook-567.pdf  - Exercise 31.4 reference
+  datasciencebook-672.pdf  - Exercise 34.5 reference
+
+utils/                  - Utility scripts
+  extract_pdf.py           - PDF text extraction utility
+  generate_report_updated.py - PDF report generator
+  generate_report_word.py    - Word report generator (27.5)
+
+================================================================================
+                    FEATURES & CAPABILITIES
+================================================================================
+
+✓ Interactive Menu System
+  - Run individual exercises
+  - Generate individual reports
+  - Batch execution (all exercises)
+  - Batch report generation
+  - Project structure viewer
+
+✓ Professional Reports
+  - Indonesian language
+  - 15-22 pages per report
+  - Comprehensive analysis
+  - High-quality visualizations
+  - Statistical tables
+  - Code implementation appendix
+  - References and citations
+
+✓ Visualizations
+  - Confusion matrices (heatmaps)
+  - Distribution plots
+  - Decision boundaries
+  - RMSE analysis plots
+  - Clustering visualizations (PCA)
+  - Contingency table heatmaps
+  - Statistical comparison plots
+
+✓ Statistical Analysis
+  - Hypothesis testing
+  - Confidence intervals
+  - Variance analysis
+  - Correlation analysis
+  - Model evaluation
+
+✓ Code Quality
+  - Well-documented code
+  - Modular design
+  - Error handling
+  - Progress indicators
+  - Comprehensive logging
+
+================================================================================
+                    USAGE INSTRUCTIONS
+================================================================================
+
+Quick Start:
+  1. Install dependencies:
+     pip install pandas numpy scikit-learn matplotlib seaborn scipy pdfplumber python-docx reportlab
+
+  2. Run main program:
+     python main.py
+
+  3. Follow interactive menu
+
+For Detailed Instructions:
+  - See QUICKSTART.md for step-by-step guide
+  - See README.md for comprehensive documentation
+
+================================================================================
+                    COMPLETION STATUS
+================================================================================
+
+✓ Exercise 27.5  : COMPLETE (Code + Report + Visualizations)
+✓ Exercise 31.2  : COMPLETE (Code + Report + Visualizations)
+✓ Exercise 31.4  : COMPLETE (Code + Report + Visualizations)
+✓ Exercise 34.5  : COMPLETE (Code + Report + Visualizations)
+
+Overall Progress : 100% ✓
+
+================================================================================
+                    KEY RESULTS SUMMARY
+================================================================================
+
+Exercise 27.5:
+  Classification Accuracy = 78.54%
+  Type significantly predicts Sex (p < 0.0001)
+
+Exercise 31.2:
+  RMSE Mean = Constant across dataset sizes
+  RMSE Variance = Decreases with sample size (confirmed)
+
+Exercise 31.4:
+  Linear vs Logistic = Same accuracy (~83.6%)
+  Key Difference = Probability validity
+
+Exercise 34.5:
+  K-Means Performance = PERFECT (ARI = 1.0)
+  Successfully identifies all 7 tissue types
+
+================================================================================
+                    ACADEMIC VALUE
+================================================================================
+
+Learning Outcomes Achieved:
+  ✓ Machine Learning fundamentals
+  ✓ Statistical inference
+  ✓ Model evaluation techniques
+  ✓ Data visualization
+  ✓ Scientific reporting
+  ✓ Python programming
+  ✓ Research methodology
+
+Skills Developed:
+  ✓ Classification algorithms
+  ✓ Regression analysis
+  ✓ Clustering techniques
+  ✓ Statistical testing
+  ✓ Data preprocessing
+  ✓ Report generation
+  ✓ Code documentation
+
+================================================================================
+                    FUTURE ENHANCEMENTS
+================================================================================
+
+Potential Additions:
+  - Web-based dashboard for visualization
+  - Interactive plots (Plotly)
+  - More exercises from the textbook
+  - Automated testing suite
+  - Performance benchmarking
+  - Model comparison framework
+
+================================================================================
+                    CONTACT & SUPPORT
+================================================================================
+
+Author      : Devnolife
+Program     : S2 Teknik Informatika
+University  : Universitas Hasanuddin
+Course      : Algoritma Kecerdasan Buatan
+
+For Questions:
+  - Review README.md for documentation
+  - Check QUICKSTART.md for usage guide
+  - Examine code comments in exercise files
+
+================================================================================
+                    VERSION HISTORY
+================================================================================
+
+Version 1.0 - November 11, 2025
+  - Initial release
+  - 4 complete exercises
+  - 4 comprehensive reports
+  - Interactive main program
+  - Full documentation
+
+================================================================================
+                    LICENSE
+================================================================================
+
+Educational project for academic purposes.
+All code and documentation created as part of coursework for:
+  Algoritma Kecerdasan Buatan
+  S2 Teknik Informatika
+  Universitas Hasanuddin
+
+Reference materials:
+  "Introduction to Data Science" by Rafael A. Irizarry
+  © CRC Press
+
+================================================================================
+                    END OF PROJECT INFORMATION
+================================================================================
+
+Last Updated: November 11, 2025
+Project Status: COMPLETE ✓

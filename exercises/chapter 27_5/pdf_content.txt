@@ -1,0 +1,309 @@
+================================================================================
+EKSTRAKSI PDF
+================================================================================
+
+Total halaman: 13
+
+
+================================================================================
+HALAMAN 1
+================================================================================
+
+EXERCISE 27.5
+Introduction to Machine Learning
+<b>Mata Kuliah</b> Algoritma Kecerdasan Buatan
+<b>Program</b> S2 Teknik Informatika
+<b>Semester</b> Awal 2025/2026
+<b>Chapter</b> 27 - Introduction to Machine Learning
+<b>Date</b> November 11, 2025
+Submitted by: Devnolife
+Program: S2 Teknik Informatika
+Universitas: Universitas Hasanuddin
+
+
+================================================================================
+HALAMAN 2
+================================================================================
+
+1. Introduction
+This report presents the solutions to Exercise 27.5 from Chapter 27: Introduction to Machine
+Learning. The exercise focuses on using the reported_heights dataset to predict student sex based
+on the type variable (in-class vs online attendance).
+The dataset was collected from three classes taught in the Departments of Computer Science and
+Biostatistics, as well as remotely through the Extension School. The biostatistics class was taught in
+2016 along with an online version offered by the Extension School. On 2016-01-25 at 8:15 AM,
+during one of the lectures, instructors asked students to fill in a sex and height questionnaire. Online
+students filled the survey during the next few days after the lecture was posted online.
+2. Dataset Description
+The dataset contains 180 observations with the following structure:
+<b>Variable</b> <b>Type</b> <b>Description</b>
+time_stamp Datetime Timestamp when survey was filled
+sex Categorical Student sex (Male/Female) - Target variable
+type Categorical Student type (inclass/online) - Predictor
+Sample observations from the dataset:
+<b>time_stamp</b> <b>sex</b> <b>type</b>
+2016-01-25 08:15:00 Male inclass
+2016-01-25 08:16:00 Female inclass
+2016-01-26 14:30:00 Male online
+2016-01-27 10:45:00 Female online
+
+
+================================================================================
+HALAMAN 3
+================================================================================
+
+3. Question 1: Summary Statistics
+Question: Show summary statistics that indicate that the type variable is predictive of sex.
+Answer:
+To determine if the type variable is predictive of sex, we examine the relationship between these two
+categorical variables using a contingency table and chi-square test.
+3.1 Contingency Table
+<b>Type</b> <b>Female</b> <b>Male</b> <b>Total</b>
+inclass 14 46 60
+online 55 65 120
+<b>Total</b> <b>69</b> <b>111</b> <b>180</b>
+3.2 Proportions by Type
+<b>Type</b> <b>% Female</b> <b>% Male</b>
+inclass 23.3% 76.7%
+online 45.8% 54.2%
+3.3 Chi-Square Test of Independence
+We perform a chi-square test to determine if there is a statistically significant relationship between
+type and sex:
+Hypothesis:
+(cid:127) Hn (Null): Type and sex are independent
+(cid:127) Hn (Alternative): Type and sex are associated
+<b>Statistic</b> <b>Value</b>
+Chi-square (c²) 7.641
+p-value 0.0057
+Degrees of freedom 1
+
+
+================================================================================
+HALAMAN 4
+================================================================================
+
+Significance level a = 0.05
+Conclusion: Since p-value (0.0057) < a (0.05), we reject the null hypothesis. There is strong
+statistical evidence that the type variable is predictive of sex. Specifically, in-class students are
+predominantly male (76.7%), while online students have a more balanced distribution (54.2% male,
+45.8% female).
+
+
+================================================================================
+HALAMAN 5
+================================================================================
+
+4. Question 2: Prediction Model
+Question: Instead of using height to predict sex, use the type variable.
+Answer:
+We build a simple prediction model based on the majority class in each type category.
+4.1 Prediction Rule
+Based on our analysis of the training data, we establish the following prediction rule:
+<b>Type</b> <b>Prediction</b> <b>Rationale</b>
+inclass Male 76.7% of in-class students are male
+online Male 54.2% of online students are male
+4.2 Python Implementation
+def predict_sex(type_value):
+# Prediction rule based on majority class
+if type_value == 'inclass':
+return 'Male' # 76.7% male
+else:
+return 'Male' # 54.2% male
+# Apply prediction
+dat['y_hat'] = dat['type'].apply(predict_sex)
+
+
+================================================================================
+HALAMAN 6
+================================================================================
+
+5. Question 3: Confusion Matrix
+Question: Show the confusion matrix for the predictions.
+Answer:
+The confusion matrix provides a detailed breakdown of correct and incorrect predictions:
+<b>Predicted Female</b> <b>Predicted Male</b>
+<b>Actual Female</b> 0 69
+<b>Actual Male</b> 0 111
+Interpretation:
+(cid:127) True Negatives (TN) = 111: Correctly predicted males as males
+(cid:127) True Positives (TP) = 0: Correctly predicted females as females
+(cid:127) False Positives (FP) = 0: Incorrectly predicted males as females
+(cid:127) False Negatives (FN) = 69: Incorrectly predicted females as males
+Key Observation: The model predicts all students as Male, which explains why we have 0 true
+positives and 69 false negatives. This is a consequence of the simple majority-class prediction rule.
+
+
+================================================================================
+HALAMAN 7
+================================================================================
+
+6. Question 4: Accuracy Report
+Question: Use the confusionMatrix function (or equivalent) to report accuracy.
+Answer:
+<b>Metric</b> <b>Value</b> <b>Formula</b>
+Overall Accuracy 61.67% (TP + TN) / Total = 111 / 180
+Error Rate 38.33% (FP + FN) / Total = 69 / 180
+Interpretation:
+The model achieves an overall accuracy of 61.67%, which is better than random guessing (50%) but
+far from perfect. This moderate accuracy is achieved because the model correctly predicts all males
+(who constitute 61.67% of the dataset) but fails to predict any females correctly.
+
+
+================================================================================
+HALAMAN 8
+================================================================================
+
+7. Question 5: Sensitivity & Specificity
+Question: Use the sensitivity and specificity functions to report these metrics.
+Answer:
+Sensitivity and specificity provide insight into the model's performance for each class separately:
+<b>Metric</b> <b>Value</b> <b>Formula</b> <b>Interpretation</b>
+Sensitivity (Recall) 0.00% TP/(TP+FN) = 0/69 Cannot detect females
+Specificity 100.00% TN/(TN+FP) = 111/111 Perfect at detecting males
+Precision (PPV) — TP/(TP+FP) Undefined (no female predictions)
+F1-Score 0.00 2×P×R/(P+R) Harmonic mean of P and R
+7.1 Metric Definitions
+Sensitivity (True Positive Rate / Recall): The proportion of actual females that are correctly
+identified as females. A value of 0% means the model fails to identify any female correctly.
+Specificity (True Negative Rate): The proportion of actual males that are correctly identified as
+males. A value of 100% means the model perfectly identifies all males.
+Precision (Positive Predictive Value): The proportion of predicted females that are actually
+females. This is undefined in our case because we never predict female.
+F1-Score: The harmonic mean of precision and recall, providing a balanced measure. A score of 0
+indicates poor performance when considering both metrics.
+7.2 Critical Analysis
+Problem Identified: The model exhibits extreme imbalance in its predictive capability:
+(cid:127) Perfect Specificity (100%) but Zero Sensitivity (0%)
+(cid:127) This creates a severe bias toward predicting the majority class (Male)
+(cid:127) The model is effectively useless for identifying female students
+Root Cause: Our simple prediction rule always predicts Male regardless of the type, because males
+are the majority in both categories. While this maximizes overall accuracy, it completely fails to
+capture the minority class.
+Implications: This demonstrates why overall accuracy alone is insufficient for evaluating
+classification models, especially with class imbalance. We need to consider sensitivity, specificity,
+and other balanced metrics like F1-score.
+
+
+================================================================================
+HALAMAN 9
+================================================================================
+
+8. Question 6: Prevalence
+Question: What is the prevalence (% of females) in the dataset?
+Answer:
+<b>Category</b> <b>Count</b> <b>Percentage</b>
+Female 69 38.33%
+Male 111 61.67%
+<b>Total</b> <b>180</b> <b>100.00%</b>
+Key Finding: The prevalence of females in the dataset is 38.33%, while males constitute 61.67%.
+This class imbalance is a significant factor affecting our model's performance.
+Impact on Model Performance:
+(cid:127) The imbalanced distribution (approximately 3:2 ratio) explains why a naive "predict majority class"
+strategy yields 61.67% accuracy
+(cid:127) This prevalence difference is more pronounced in the in-class group (23.3% female) compared to
+the online group (45.8% female)
+(cid:127) The overall prevalence matters significantly when interpreting precision and sensitivity metrics
+Prevalence in Context:
+In machine learning, prevalence (also called prior probability) is crucial for understanding model
+performance. A model that simply predicts the majority class will achieve accuracy equal to the
+prevalence of that class, which is exactly what we observe (61.67% accuracy = 61.67% male
+prevalence).
+
+
+================================================================================
+HALAMAN 10
+================================================================================
+
+9. Data Visualizations
+The following visualizations provide graphical insights into the dataset and model performance:
+Figure 1: Comprehensive visualization of Exercise 27.5 results. (Top-left) Sex distribution by type shows clear imbalance
+favoring males, especially in in-class group. (Top-right) Confusion matrix heatmap reveals the model's complete failure to
+predict females. (Bottom-left) Normalized proportions highlight the different gender distributions between in-class and
+online students. (Bottom-right) Performance metrics comparison shows perfect specificity but zero sensitivity.
+
+
+================================================================================
+HALAMAN 11
+================================================================================
+
+10. Conclusions and Key Learnings
+10.1 Summary of Findings
+This exercise demonstrates fundamental concepts in machine learning evaluation through a binary
+classification problem. Key findings include:
+1. Statistical Relationship: The chi-square test (c² = 7.641, p = 0.0057) confirms that the type
+variable is statistically predictive of sex.
+2. Model Performance: Our simple majority-class prediction model achieves 61.67% overall
+accuracy, but this masks severe class-specific performance issues.
+3. Class Imbalance Effects: The 61.67% male prevalence creates a bias toward predicting males,
+resulting in perfect specificity (100%) but zero sensitivity (0%).
+4. Metric Limitations: Overall accuracy alone is misleading—it can be high even when the model
+completely fails to predict one class.
+10.2 Key Learnings from Chapter 27
+1. Importance of Multiple Evaluation Metrics:
+Always examine sensitivity, specificity, and precision alongside overall accuracy. A model can have
+high accuracy while being useless for practical applications.
+2. Understanding Confusion Matrices:
+Confusion matrices provide the complete picture of model performance by showing all four possible
+outcomes (TP, TN, FP, FN).
+3. Class Imbalance Challenges:
+When classes are imbalanced, simple majority voting can achieve reasonable accuracy while
+completely ignoring the minority class. This is particularly problematic when the minority class is
+important (e.g., disease detection).
+4. Prevalence Matters:
+The prevalence of each class affects how we interpret metrics like precision and should influence our
+choice of evaluation metrics.
+5. Need for Better Algorithms:
+This exercise motivates the need for more sophisticated machine learning algorithms that can handle
+class imbalance and make more nuanced predictions beyond simple majority voting.
+10.3 Recommendations for Improvement
+To improve the model's performance, we could:
+1. Use More Sophisticated Algorithms: Implement logistic regression, decision trees, or other
+algorithms that can learn more complex decision boundaries.
+2. Add More Features: Incorporate height data (as originally intended) or other relevant features to
+improve predictive power.
+
+
+================================================================================
+HALAMAN 12
+================================================================================
+
+3. Address Class Imbalance: Apply techniques like:
+(cid:127) Oversampling the minority class (females)
+(cid:127) Undersampling the majority class (males)
+(cid:127) Using class weights in the model
+(cid:127) Synthetic data generation (SMOTE)
+4. Optimize for F1-Score: Instead of maximizing accuracy, optimize for metrics that balance
+precision and recall.
+5. Set Appropriate Thresholds: For probabilistic models, adjust prediction thresholds to achieve
+desired sensitivity-specificity trade-offs.
+
+
+================================================================================
+HALAMAN 13
+================================================================================
+
+Appendix A: Complete Python Code
+The complete Python implementation used to solve this exercise is available in the accompanying
+script file: exercise_27_5.py
+Key libraries used:
+(cid:127) pandas - Data manipulation and analysis
+(cid:127) numpy - Numerical computing
+(cid:127) scikit-learn - Machine learning metrics and evaluation
+(cid:127) matplotlib & seaborn - Data visualization
+(cid:127) scipy - Statistical tests (chi-square)
+The code demonstrates best practices in:
+(cid:127) Data preprocessing and feature engineering
+(cid:127) Model evaluation using multiple metrics
+(cid:127) Statistical hypothesis testing
+(cid:127) Professional visualization and reporting
+References
+1. Rafael A. Irizarry. (2023). Introduction to Data Science: Data Analysis and Prediction Algorithms
+with R. Chapter 27: Introduction to Machine Learning. Available at:
+https://rafalab.dfci.harvard.edu/dsbook/
+2. James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). An Introduction to Statistical Learning
+with Applications in R. 2nd Edition. Springer.
+3. Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning
+Research, 12, 2825-2830.
+4. Sokolova, M., & Lapalme, G. (2009). A systematic analysis of performance measures for
+classification tasks. Information Processing & Management, 45(4), 427-437.
+

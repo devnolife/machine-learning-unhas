@@ -1,0 +1,57 @@
+Folder PATH listing for volume Dead Disk
+Volume serial number is 1027-44A8
+D:.
+|   main.py
+|   PROJECT_INFO.txt
+|   QUICKSTART.md
+|   README.md
+|   STRUCTURE.txt
+|   VISUALIZATIONS.md
+|   
++---exercises
+|   |   exercise_31_4.py
+|   |   exercise_34_5.py
+|   |   generate_report_31_4.py
+|   |   generate_report_34_5.py
+|   |   
+|   +---chapter 27_5
+|   |   |   exercise_27_5.py
+|   |   |   Exercise_27_5_Machine_Learning.pdf
+|   |   |   Exercise_27_5_Updated_Results.pdf
+|   |   |   pdf_content.txt
+|   |   |   reported_heights.csv
+|   |   |   
+|   |   \---outputs
+|   |           exercise_27_5_visualizations.png
+|   |           
+|   +---chapter 31_2
+|   |       exercise_31_2.py
+|   |       generate_report_31_2.py
+|   |       
+|   \---chapter_34_5
+|       \---outputs
+|               clustering_comparison.png
+|               contingency_heatmaps.png
+|               metrics_comparison.png
+|               
++---materials
+|       datasciencebook-559-560.pdf
+|       datasciencebook-567.pdf
+|       datasciencebook-672.pdf
+|       
++---outputs
+|       exercise_31_2_visualizations.png
+|       exercise_31_4_data_distribution.png
+|       exercise_31_4_decision_boundaries.png
+|       
++---reports
+|       Exercise_27_5_Updated_Results.docx
+|       Exercise_31_2_Linear_Regression_Report.docx
+|       Exercise_31_4_Logistic_Regression_Report.docx
+|       Exercise_34_5_K-Means_Clustering_Report.docx
+|       
+\---utils
+        extract_pdf.py
+        generate_report_updated.py
+        generate_report_word.py
+        
